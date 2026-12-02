@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login animado</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+</head>
+<body>
+
+<main class="card">
+
+  <!-- ==========================================================
+       PERSONAGENS
+       ========================================================== -->
+  <section class="scene" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+
+    <div class="chars">
+
+      <div class="char c-purple">
+        <div class="shape">
+          <div class="face">
+            <span class="eye"><i></i></span>
+            <span class="eye"><i></i></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="char c-black">
+        <div class="shape">
+          <div class="face">
+            <span class="eye"><i></i></span>
+            <span class="eye"><i></i></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="char c-orange">
+        <div class="shape">
+          <div class="face">
+            <span class="eye dark"><i></i></span>
+            <span class="eye dark"><i></i></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="char c-yellow">
+        <div class="shape">
+          <div class="face">
+            <span class="eye"><i></i></span>
+            <span class="eye"><i></i></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       FORMULÁRIO
+       ========================================================== -->
+  <section class="panel">
+
+    <svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0c.83 6.05 5.12 10.34 12 12-6.88 1.66-11.17 5.95-12 12-.83-6.05-5.12-10.34-12-12C6.88 10.34 11.17 6.05 12 0z"/>
+    </svg>
+
+    <h1 class="title">Welcome back!</h1>
+    <p class="subtitle">Please enter your details</p>
+
+    <form autocomplete="off">
+
+      <div class="field">
+        <label class="lb" for="email">Email</label>
+        <input class="inp" id="email" type="email" placeholder=" " autocomplete="email" spellcheck="false" />
+      </div>
+
+      <div class="field">
+        <label class="lb" for="password">Password</label>
+        <input class="inp inp--pass" id="password" type="text" placeholder=" " autocomplete="current-password" spellcheck="false" />
+
+        <input class="sr" type="checkbox" id="reveal" />
+        <label class="eye-btn" for="reveal" title="Mostrar / ocultar senha">
+          <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/>
+            <circle cx="12" cy="12" r="3.2"/>
+          </svg>
+          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/>
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M3 21 21 3"/>
+          </svg>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" checked />
+          <span class="tick"></span>
+          Remember for 30 days
+        </label>
+        <a class="mini-link" href="#">Forgot password?</a>
+      </div>
+
+      <button class="btn btn-primary" type="button" id="login">Log in</button>
+
+      <button class="btn btn-google" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.8 2.6 13.6l7.8 6c1.9-5.6 7.1-10.1 13.6-10.1z"/>
+          <path fill="#4285F4" d="M46.6 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.9 7.2l7.6 5.9c4.4-4.1 7.2-10.2 7.2-17.6z"/>
+          <path fill="#FBBC05" d="M10.4 28.4c-.5-1.5-.8-3-.8-4.4s.3-3 .8-4.4l-7.8-6C.9 16.7 0 20.2 0 24s.9 7.3 2.6 10.4l7.8-6z"/>
+          <path fill="#34A853" d="M24 47.5c6.2 0 11.4-2 15.4-5.5l-7.6-5.9c-2.1 1.4-4.8 2.3-7.8 2.3-6.5 0-11.7-4.4-13.6-10.1l-7.8 6C6.5 42.2 14.6 47.5 24 47.5z"/>
+        </svg>
+        Log in with Google
+      </button>
+
+    </form>
+
+    <p class="foot">Don't have an account? <b>Sign Up</b></p>
+
+  </section>
+
+</main>
+
+<script src="assets/js/login.js?v=3"></script>
+</body>
+</html>

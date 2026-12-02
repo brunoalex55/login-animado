@@ -1,0 +1,673 @@
+/* =========================================================
+   LOGIN ANIMADO — CSS
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root {
+  --bg:      #f0eff1;
+  --scene:   #ececeb;
+  --ink:     #141416;
+  --muted:   #8c8c95;
+  --line:    #e4e4e7;
+  --orange:  #f4771f;
+  --purple:  #5b2ce0;
+  --yellow:  #f2cf00;
+  --radius:  20px;
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(120% 90% at 15% 0%, #ffffff 0%, transparent 55%),
+    var(--bg);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   Card
+   ========================================================= */
+.card {
+  position: relative;
+  width: min(900px, 94vw);
+  aspect-ratio: 1.5 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 40px 70px -34px rgba(20, 20, 35, .38),
+    0 2px 8px rgba(20, 20, 35, .06);
+  animation: card-in .8s cubic-bezier(.2, .9, .25, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+}
+
+/* =========================================================
+   Cena
+   ========================================================= */
+.scene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 42% 28%, #f5f5f4 0%, var(--scene) 72%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  opacity: .45;
+  animation: drift 14s ease-in-out infinite;
+}
+.blob-1 { width: 32px; height: 13px; left: 11%; top: 14%; background: var(--orange); transform: rotate(-18deg); animation-duration: 13s; }
+.blob-2 { width: 15px; height: 15px; left: 82%; top: 22%; background: var(--purple); border-radius: 4px; animation-duration: 16s; animation-delay: -4s; }
+.blob-3 { width: 20px; height: 20px; left: 14%; bottom: 12%; background: var(--yellow); animation-duration: 11s; animation-delay: -7s; }
+.blob-4 { width: 8px;  height: 8px;  right: 17%; bottom: 24%; background: var(--ink); opacity: .3; animation-duration: 9s; animation-delay: -2s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33%      { transform: translate(10px, -14px) rotate(12deg); }
+  66%      { transform: translate(-8px, 8px) rotate(-10deg); }
+}
+
+/* =========================================================
+   Personagens
+   ========================================================= */
+.chars {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: 320px;
+  height: 275px;
+  transform: translate(-50%, -50%) scale(var(--cs, 1));
+}
+
+.char {
+  --lean: 0deg;
+  position: absolute;
+  animation-duration: .9s;
+  animation-timing-function: cubic-bezier(.2, 1.15, .35, 1);
+  animation-fill-mode: both;
+}
+
+.c-purple { left: 40px;  top: 2px;   z-index: 1; animation-name: in-purple; animation-delay: .10s; }
+.c-black  { left: 144px; top: 92px;  z-index: 3; animation-name: in-black;  animation-delay: .24s; }
+.c-orange { left: 0;     top: 169px; z-index: 2; animation-name: in-orange; animation-delay: .36s; }
+.c-yellow { left: 206px; top: 147px; z-index: 5; animation-name: in-yellow; animation-delay: .48s; }
+
+@keyframes in-purple { from { transform: translate(-60px, -150px) rotate(-26deg); opacity: 0; } }
+@keyframes in-black  { from { transform: translate(70px, 100px)   rotate(22deg);  opacity: 0; } }
+@keyframes in-orange { from { transform: translate(-100px, 80px) rotate(-12deg); opacity: 0; } }
+@keyframes in-yellow { from { transform: translate(100px, -50px) rotate(16deg);  opacity: 0; } }
+
+/* corpo — gira em torno da base, sem sair do chão */
+.shape {
+  position: relative;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--lean, 0deg));
+  will-change: transform;
+}
+
+.c-purple .shape { width: 106px; height: 188px; background: var(--purple); border-radius: 13px; }
+.c-black  .shape { width: 78px;  height: 142px; background: var(--ink);    border-radius: 12px; }
+.c-orange .shape { width: 168px; height: 108px; background: var(--orange); border-radius: 168px 168px 0 0; }
+.c-yellow .shape { width: 78px;  height: 128px; background: var(--yellow); border-radius: 39px 39px 10px 10px; }
+
+/* rosto — vira para o lado em que estão olhando */
+.face {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--turn, 0px)) rotate(var(--tilt, 0deg));
+  transform-origin: 50% 42%;
+  will-change: transform;
+}
+
+/* =========================================================
+   Olhos
+   ========================================================= */
+.eye {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  transform-origin: center center;
+  animation: blink 6.6s ease-in-out infinite;
+}
+
+.eye i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background: #0d0d10;
+  transform: translate(-50%, -50%);
+  animation: wander 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* laranja: o olho inteiro se move (não tem esclera) */
+.eye.dark {
+  background: #1b1b1e;
+  animation: none;
+  transform: translate(var(--ex, 0px), var(--ey, 0px));
+}
+.eye.dark i {
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  opacity: 0;   /* olho do laranja é um ponto preto sólido */
+}
+
+/* tamanhos e posições */
+.c-purple .eye { width: 12px; height: 12px; top: 28px; }
+.c-purple .eye:nth-of-type(1) { left: 36px; }
+.c-purple .eye:nth-of-type(2) { left: 62px; }
+.c-purple .eye i { width: 4px; height: 4px; }
+
+.c-black .eye { width: 13px; height: 13px; top: 18px; }
+.c-black .eye:nth-of-type(1) { left: 17px; }
+.c-black .eye:nth-of-type(2) { left: 44px; }
+.c-black .eye i { width: 4.5px; height: 4.5px; }
+
+.c-orange .eye { width: 8px; height: 8px; top: 30px; }
+.c-orange .eye:nth-of-type(1) { left: 62px; }
+.c-orange .eye:nth-of-type(2) { left: 90px; }
+
+.c-yellow .eye { width: 7px; height: 7px; top: 28px; }
+.c-yellow .eye:nth-of-type(1) { left: 22px; }
+.c-yellow .eye:nth-of-type(2) { left: 50px; }
+.c-yellow .eye i { width: 2.4px; height: 2.4px; }
+
+@keyframes blink {
+  0%, 93%, 97%, 100% { transform: scaleY(1); }
+  95%                { transform: scaleY(.1); }
+}
+.c-purple .eye { animation-delay: 2.4s; }
+.c-black  .eye { animation-delay: 3.6s; }
+.c-orange .eye { animation-delay: 4.8s; }
+.c-yellow .eye { animation-delay: 1.6s; }
+
+/* olhar "à toa" quando ninguém está por perto */
+@keyframes wander {
+  0%, 100% { transform: translate(-50%, -50%) translate(1px, 1px); }
+  25%      { transform: translate(-50%, -50%) translate(-1.4px, 0); }
+  50%      { transform: translate(-50%, -50%) translate(0, 1.5px); }
+  75%      { transform: translate(-50%, -50%) translate(1.8px, -.5px); }
+}
+
+/* com rastreamento ligado, o JS manda */
+.card.js.tracking .eye i { animation: none; }
+
+/* =========================================================
+   Bocas
+   ========================================================= */
+.mouth {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  color: #1b1038;
+  pointer-events: none;
+  transition: transform .35s cubic-bezier(.2, .9, .2, 1),
+              border-radius .35s ease,
+              background-color .35s ease;
+}
+
+.mouth::before,
+.mouth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 18px 18px;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.mouth::before { border-bottom: 2.6px solid currentColor; }     /* sorriso */
+.mouth::after {
+  border-top: 2.6px solid currentColor;                          /* boca triste */
+  border-radius: 18px 18px 0 0;
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+.c-purple .mouth { left: 40px; top: 54px; }
+.c-black  .mouth { left: 31px; top: 46px; color: #2c2c31; }
+
+/* amarelo: a boca é um traço comprido no meio da cara */
+.c-yellow .mouth {
+  top: 48px;
+  left: 19px;
+  width: 40px;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 2px;
+  border: 0;
+  transform-origin: 50% 50%;
+}
+.c-yellow .mouth::before,
+.c-yellow .mouth::after { display: none; }
+
+/* laranja: boquinha aberta */
+.c-orange .mouth {
+  left: 71px;
+  top: 47px;
+  width: 26px;
+  height: 15px;
+  background: #17171a;
+  border-radius: 5px 5px 15px 15px;
+  border: 0;
+}
+.c-orange .mouth::before,
+.c-orange .mouth::after { display: none; }
+
+/* =========================================================
+   Expressões
+   ========================================================= */
+
+/* --- "não vai embora!" (hover/clique no Log in) --- */
+.is-pleading .c-purple .mouth::before,
+.is-pleading .c-black  .mouth::before { opacity: 0; }
+.is-pleading .c-purple .mouth::after,
+.is-pleading .c-black  .mouth::after  { opacity: 1; transform: translateY(0); }
+
+.is-pleading .c-orange .mouth {
+  background: transparent;
+  border-radius: 0;
+  transform: none;
+}
+.is-pleading .c-orange .mouth::after {
+  display: block;
+  opacity: 1;
+  transform: none;
+  border-top: 2.6px solid #17171a;
+}
+
+.is-pleading .c-yellow .mouth { transform: scaleX(.55); }
+
+.is-pleading .eye {
+  animation: none;
+  transform: scale(1.18);
+}
+.is-pleading .c-yellow .eye { transform: scale(1.5); }
+.is-pleading .c-orange .eye {
+  transform: translate(var(--ex, 0px), var(--ey, 0px)) scale(1.1);
+}
+
+/* personalidade nas expressões */
+.is-pleading .c-purple .eye { transform: scale(1.45); }        /* dramático: arregala */
+.is-pleading .c-black  .eye { transform: scale(.92, .5); }     /* nervoso: aperta os olhos */
+
+/* --- olhando de lado: boca do laranja vira "O" --- */
+.look-side .c-orange .mouth {
+  border-radius: 50%;
+  transform: scale(.42, .7);
+}
+
+/* --- senha visível: desviam o olhar e ficam preocupados --- */
+.is-closed .c-orange .eye {
+  animation: none;
+  transform: translate(var(--ex, 0px), var(--ey, 0px)) scaleY(.18);
+}
+.is-closed .c-yellow .eye {
+  animation: none;
+  transform: scaleY(.35);
+}
+.is-closed .c-black .eye {
+  animation: none;
+  transform: scaleY(.16);   /* nervoso: fecha os olhos num traço */
+}
+
+.is-closed .c-purple .mouth::before { opacity: 0; }
+.is-closed .c-purple .mouth::after  { opacity: 1; transform: translateY(0); }
+.is-closed .c-black .mouth::before  { opacity: 0; }
+.is-closed .c-black .mouth::after   { opacity: .8; transform: translateY(0); }
+
+.is-closed .c-orange .mouth {
+  border-radius: 50%;
+  transform: scale(.42, .7);
+}
+
+.is-closed .c-yellow .mouth { transform: scaleX(.55); }
+
+/* =========================================================
+   Formulário
+   ========================================================= */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(24px, 4.4%, 42px) clamp(26px, 6%, 58px) clamp(16px, 3%, 26px);
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  animation: logo-in .9s .2s cubic-bezier(.2, .9, .25, 1) both;
+}
+
+@keyframes logo-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(.6); }
+}
+
+.title {
+  margin: 18px 0 6px;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.subtitle {
+  margin: 0 0 clamp(18px, 4%, 30px);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+form {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  position: relative;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.lb {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6f6f78;
+  margin-bottom: 1px;
+  transition: color .25s ease;
+}
+
+.inp {
+  width: 100%;
+  padding: 6px 26px 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .25s ease;
+}
+
+.inp::placeholder { color: transparent; }
+
+.field:focus-within .lb { color: var(--orange); }
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--ink);
+  pointer-events: none;
+  transition: width .38s cubic-bezier(.2, .9, .2, 1);
+}
+.field:focus-within::after { width: 100%; }
+
+/* senha escondida (revelada só com CSS) */
+.inp--pass {
+  -webkit-text-security: disc;
+  letter-spacing: .12em;
+}
+.card:has(#reveal:checked) .inp--pass,
+.card.is-revealed .inp--pass {
+  -webkit-text-security: none;
+  letter-spacing: normal;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* botão do olho */
+.eye-btn {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #7a7a83;
+  border-radius: 50%;
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.eye-btn:hover { color: var(--ink); background: #f4f4f5; transform: scale(1.08); }
+
+.eye-btn svg {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transition: opacity .2s ease, transform .3s ease;
+}
+.eye-off { opacity: 0; transform: scale(.7); }
+
+.card:has(#reveal:checked) .eye-on,
+.card.is-revealed .eye-on  { opacity: 0; transform: scale(.7); }
+
+.card:has(#reveal:checked) .eye-off,
+.card.is-revealed .eye-off { opacity: 1; transform: scale(1); }
+
+/* lembrar / esqueci */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 20px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9.8px;
+  color: #6d6d76;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tick {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #c6c6ce;
+  border-radius: 3px;
+  transition: background-color .2s ease, border-color .2s ease;
+  flex: none;
+}
+
+.tick::after {
+  content: "";
+  position: absolute;
+  left: 3.4px;
+  top: 1px;
+  width: 3.4px;
+  height: 5.5px;
+  border: 1.5px solid #fff;
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(40deg) scale(.2);
+  opacity: 0;
+  transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), opacity .15s ease;
+}
+
+.remember input:checked + .tick {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.remember input:checked + .tick::after {
+  opacity: 1;
+  transform: rotate(40deg) scale(1);
+}
+.remember input:focus-visible + .tick { box-shadow: 0 0 0 3px rgba(17, 17, 20, .12); }
+
+.mini-link {
+  font-size: 9.8px;
+  color: #8a8a93;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.mini-link:hover { color: var(--ink); text-decoration: underline; }
+
+/* botões */
+.btn {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform .18s ease, box-shadow .25s ease, background-color .2s ease;
+}
+
+.btn:active { transform: scale(.985); }
+.btn:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .7);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: #000;
+  box-shadow: 0 12px 20px -10px rgba(0, 0, 0, .65);
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .26) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: shine 4.6s ease-in-out infinite;
+  animation-delay: 2s;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 62%   { transform: translateX(-130%); }
+  86%, 100% { transform: translateX(130%); }
+}
+
+.btn-google {
+  margin-top: 10px;
+  background: #f4f4f5;
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn-google:hover { background: #ececee; transform: translateY(-1px); }
+.btn-google svg { width: 14px; height: 14px; }
+
+.foot {
+  margin: auto 0 0;
+  padding-top: 16px;
+  font-size: 9.8px;
+  color: #8a8a93;
+}
+.foot b {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+.foot b:hover { opacity: .6; }
+
+/* =========================================================
+   Entradas em cascata
+   ========================================================= */
+form > * {
+  animation: rise .75s cubic-bezier(.2, .9, .2, 1) backwards;
+}
+form > *:nth-child(1) { animation-delay: .25s; }
+form > *:nth-child(2) { animation-delay: .33s; }
+form > *:nth-child(3) { animation-delay: .41s; }
+form > *:nth-child(4) { animation-delay: .49s; }
+form > *:nth-child(5) { animation-delay: .57s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.title, .subtitle, .foot {
+  animation: rise .8s cubic-bezier(.2, .9, .2, 1) both;
+}
+.title    { animation-delay: .18s; }
+.subtitle { animation-delay: .24s; }
+.foot     { animation-delay: .68s; }
+
+/* =========================================================
+   Responsivo
+   ========================================================= */
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px auto;
+    aspect-ratio: auto;
+  }
+  .chars {
+    --cs: .78;
+    top: 54%;
+  }
+  .panel { padding: 24px 26px 22px; }
+  .foot { margin-top: 18px; }
+  .title { font-size: 22px; }
+}
+
+/* =========================================================
+   Menos movimento
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .chars { transform: translate(-50%, -50%) scale(var(--cs, 1)); }
+}
